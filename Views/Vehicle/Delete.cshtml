@@ -1,0 +1,39 @@
+@model QuanLyPhuongTien_CK.Models.Vehicle
+
+@{
+    ViewData["Title"] = "Xóa thông tin vi phạm";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow border-0">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0 fw-bold">Xác nhận xóa Vi phạm</h4>
+        </div>
+        <div class="card-body p-4 text-center">
+            <h5 class="text-secondary mb-4">Bạn có chắc chắn muốn xóa thông tin vi phạm này không?</h5>
+
+            <div class="alert alert-warning border-0 shadow-sm text-start mb-4">
+                <p class="mb-2"><strong>ID:</strong> @Model.Id</p>
+                <p class="mb-2"><strong>Biển số xe:</strong> @Model.BienSoXe</p>
+                <p class="mb-2"><strong>Loại xe:</strong> @Model.VehicleType?.Name</p>
+                <p class="mb-2"><strong>Thời gian:</strong> @Model.ThoiGianViPham.ToString("dd/MM/yyyy HH:mm")</p>
+                <p class="mb-2"><strong>Nội dung lỗi:</strong> @Model.NoiDung</p>
+                @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                {
+                    <p class="mb-0">
+                        <strong>Hình ảnh:</strong><br />
+                        <img src="@Model.HinhAnh" class="img-thumbnail mt-1" style="max-height: 100px; object-fit: cover;" />
+                    </p>
+                }
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+                    <button type="submit" class="btn btn-danger px-4 py-2 fw-bold shadow-sm">Đồng ý Xóa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

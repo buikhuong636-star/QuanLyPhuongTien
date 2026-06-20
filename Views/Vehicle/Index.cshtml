@@ -1,0 +1,86 @@
+@model IEnumerable<QuanLyPhuongTien_CK.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Danh sách Phương tiện vi phạm";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <h2 class="text-primary fw-bold">Danh sách Phương tiện vi phạm</h2>
+        <a asp-action="Create" class="btn btn-primary shadow-sm"><i class="bi bi-plus-circle"></i> Thêm vi phạm mới</a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="bg-primary text-white text-uppercase fs-6">
+                        <tr>
+                            <th class="py-3 px-4" style="width: 8%">ID</th>
+                            <th class="py-3 px-4" style="width: 15%">Biển số xe</th>
+                            <th class="py-3 px-4" style="width: 15%">Loại xe</th>
+                            <th class="py-3 px-4" style="width: 18%">Thời gian vi phạm</th>
+                            <th class="py-3 px-4">Nội dung vi phạm</th>
+                            <th class="py-3 px-4" style="width: 12%">Hình ảnh</th>
+                            <th class="py-3 px-4" style="width: 12%">Trạng thái</th>
+                            <th class="py-3 px-4 text-end" style="width: 15%">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center py-4 text-muted">Chưa có phương tiện vi phạm nào.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="py-3 px-4 fw-bold text-secondary">@item.Id</td>
+                                    <td class="py-3 px-4 fw-bold text-dark text-nowrap">@item.BienSoXe</td>
+                                    <td class="py-3 px-4 text-dark">@(item.VehicleType?.Name ?? "Chưa rõ")</td>
+                                    <td class="py-3 px-4 text-dark">@item.ThoiGianViPham.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="py-3 px-4 text-dark" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                        @item.NoiDung
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        @if (!string.IsNullOrEmpty(item.HinhAnh))
+                                        {
+                                            <a href="@item.HinhAnh" target="_blank">
+                                                <img src="@item.HinhAnh" alt="Minh chứng" class="img-thumbnail" style="max-height: 50px; max-width: 80px; object-fit: cover;" />
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">Không có ảnh</span>
+                                        }
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        @if (item.TrangThai)
+                                        {
+                                            <span class="badge bg-success p-2">Đã xử lý</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger p-2">Chưa xử lý</span>
+                                        }
+                                    </td>
+                                    <td class="py-3 px-4 text-end text-nowrap">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm me-1 text-white shadow-sm">
+                                            Duyệt / Sửa
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm shadow-sm">
+                                            Xóa
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+@model QuanLyPhuongTien_CK.Models.VehicleType
+
+@{
+    ViewData["Title"] = "Xóa loại phương tiện";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow border-0">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0 fw-bold">Xác nhận xóa Loại phương tiện</h4>
+        </div>
+        <div class="card-body p-4 text-center">
+            <h5 class="text-secondary mb-4">Bạn có chắc chắn muốn xóa loại phương tiện này không?</h5>
+            
+            <div class="alert alert-warning border-0 shadow-sm text-start mb-4">
+                <p class="mb-1"><strong>ID:</strong> @Model.Id</p>
+                <p class="mb-0"><strong>Tên loại phương tiện:</strong> @Model.Name</p>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+                    <button type="submit" class="btn btn-danger px-4 py-2 fw-bold shadow-sm">Đồng ý Xóa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

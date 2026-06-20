@@ -1,0 +1,105 @@
+@model IEnumerable<QuanLyPhuongTien_CK.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Tra cứu vi phạm";
+    var query = ViewData["SearchQuery"] as string;
+    var hasSearched = ViewData["HasSearched"] as bool? ?? false;
+}
+
+<div class="container mt-4" style="max-width: 900px;">
+    <div class="text-center mb-5">
+        <h1 class="text-primary fw-bold mb-2">Hệ Thống Tra Cứu Vi Phạm Giao Thông</h1>
+        <p class="text-muted">Nhập biển số xe của bạn để kiểm tra thông tin phạt nguội và các lỗi vi phạm</p>
+    </div>
+
+    <!-- Search Form Card -->
+    <div class="card shadow border-0 mb-5">
+        <div class="card-body p-4 bg-light rounded">
+            <form asp-action="Index" method="get">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-9">
+                        <div class="input-group input-group-lg">
+                            <input type="text" name="bienSo" value="@query" class="form-control form-control-lg text-uppercase" 
+                                   placeholder="Ví dụ: 59C1-12345" required />
+                        </div>
+                        <div class="form-text mt-2 text-muted">Nhập đầy đủ biển số xe bao gồm cả dấu gạch ngang. Ví dụ: 59C1-12345</div>
+                    </div>
+                    <div class="col-md-3 d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm">Tra cứu ngay</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    @if (hasSearched)
+    {
+        @if (Model != null && Model.Any())
+        {
+            <div class="mb-4">
+                <h4 class="text-success fw-bold">Tìm thấy @Model.Count() kết quả vi phạm cho biển số "@query"</h4>
+            </div>
+
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-12 mb-4">
+                        <div class="card shadow border-0 overflow-hidden">
+                            <div class="row g-0">
+                                <div class="col-md-4 bg-light d-flex align-items-center justify-content-center border-end" style="min-height: 200px;">
+                                    @if (!string.IsNullOrEmpty(item.HinhAnh))
+                                    {
+                                        <img src="@item.HinhAnh" alt="Hình ảnh vi phạm" class="img-fluid w-100 h-100" style="object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="text-muted text-center p-3">
+                                            <p class="mb-0 mt-2 small">Không có hình ảnh minh chứng</p>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <span class="badge bg-secondary mb-2">@item.VehicleType?.Name</span>
+                                                <h4 class="card-title fw-bold text-primary mb-0">Biển số: @item.BienSoXe</h4>
+                                            </div>
+                                            <div>
+                                                @if (item.TrangThai)
+                                                {
+                                                    <span class="badge bg-success p-2 fs-6">Đã xử lý</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger p-2 fs-6">Chưa xử lý</span>
+                                                }
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <div class="mb-3">
+                                            <strong>Thời gian vi phạm:</strong>
+                                            <span class="text-dark ms-2">@item.ThoiGianViPham.ToString("dd/MM/yyyy HH:mm")</span>
+                                        </div>
+                                        <div>
+                                            <strong>Nội dung vi phạm:</strong>
+                                            <p class="text-danger mt-1 mb-0 fw-semibold">@item.NoiDung</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger text-center p-5 shadow border-0 rounded-3">
+                <h3 class="fw-bold text-danger">Không tìm thấy kết quả</h3>
+                <p class="text-muted mb-0">Không có thông tin dữ liệu vi phạm nào được ghi nhận cho biển số xe "@query".</p>
+            </div>
+        }
+    }
+</div>
